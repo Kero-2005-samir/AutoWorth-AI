@@ -23,6 +23,7 @@ def test_streamlit_all_four_pages_render_and_validate():
     at.selectbox[1].set_value("Yaris").run()
     [b for b in at.button if b.label == "Predict Price"][0].click().run()
     assert not at.exception
+    assert len(at.warning) == 0
     assert any(m.label == "Estimated Car Price" and m.value.startswith("£") for m in at.metric)
 
     # Test Unknown Engine Size (NaN) checkbox + Extreme MPG/OOD warning rendering
@@ -35,10 +36,14 @@ def test_streamlit_all_four_pages_render_and_validate():
     assert any("Unknown engine size represented as NaN" in info.value for info in at.info)
     assert any("15–150 MPG" in w.value for w in at.warning)
 
-    # Page 3: Car Recommendation -> Normal table, Manual Review toggle, and Only-Manual-Review case
+    # Page 3: Car Recommendation -> clean specs+price table by default, optional details & Manual Review toggle
     at.sidebar.radio[0].set_value("Car Recommendation").run()
     assert not at.exception
-    assert any(m.label == "Total Matching Cars" for m in at.metric)
+    assert any("Recommended Cars" in sh.value for sh in at.subheader)
+    assert len(at.dataframe) >= 1
+    assert list(at.dataframe[0].value.columns) == [
+        "Brand", "Model", "Year", "Mileage", "Fuel Type", "Transmission", "Engine Size", "MPG", "Road Tax", "Listed Price"
+    ]
     review_cb = [cb for cb in at.checkbox if "Show listings requiring manual review" in cb.label][0]
     review_cb.check().run()
     assert not at.exception

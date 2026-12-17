@@ -138,6 +138,12 @@ def get_filter_options(ref_df):
     observed_model_fuel = set(zip(ref_df["brand"], ref_df["model"], ref_df["fuelType"]))
     observed_model_trans = set(zip(ref_df["brand"], ref_df["model"], ref_df["transmission"]))
     observed_full_cat = set(zip(ref_df["brand"], ref_df["model"], ref_df["transmission"], ref_df["fuelType"]))
+    default_spec_by_model = {}
+    for (b_name, m_name), grp in ref_df.groupby(["brand", "model"]):
+        default_spec_by_model[(str(b_name), str(m_name))] = {
+            "transmission": str(grp["transmission"].mode().iloc[0]),
+            "fuelType": str(grp["fuelType"].mode().iloc[0]),
+        }
 
     return {
         "brands": ["Any"] + brands,
@@ -149,6 +155,7 @@ def get_filter_options(ref_df):
         "raw_fuel_types": fuels,
         "raw_transmissions": transmissions,
         "models_by_brand": models_by_brand,
+        "default_spec_by_model": default_spec_by_model,
         "observed_model_fuel": observed_model_fuel,
         "observed_model_trans": observed_model_trans,
         "observed_full_cat": observed_full_cat,
