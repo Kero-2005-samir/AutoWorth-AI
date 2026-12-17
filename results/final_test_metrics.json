@@ -1,0 +1,73 @@
+{
+  "selected_configuration": "T03 + Raw Price Target (Native NaN)",
+  "test_samples": 9198,
+  "unique_spec_groups": 9028,
+  "inference_time_s": 0.204868,
+  "inference_ms_per_sample": 0.022273,
+  "test_metrics": {
+    "r2": 0.957481,
+    "mae": 771.271734,
+    "medae": 539.01123,
+    "rmse": 1124.266883,
+    "mape": 6.409316,
+    "median_ape": 4.823314,
+    "mae_medae_gap": 232.260503,
+    "within_1000_pct": 74.472711
+  },
+  "bootstrap_95_ci": {
+    "r2": {
+      "low": 0.95477,
+      "high": 0.95999
+    },
+    "mae": {
+      "low": 753.842162,
+      "high": 789.327911
+    },
+    "medae": {
+      "low": 524.958984,
+      "high": 555.5271
+    },
+    "rmse": {
+      "low": 1090.588012,
+      "high": 1159.094071
+    },
+    "mape": {
+      "low": 6.203262,
+      "high": 6.699798
+    }
+  },
+  "partition_comparison": [
+    {
+      "Partition": "Training Set (Full Fit)",
+      "R\u00b2": 0.96333,
+      "MAE (\u00a3)": 631.151575,
+      "MedAE (\u00a3)": 422.894531,
+      "RMSE (\u00a3)": 1034.786529,
+      "MAPE (%)": 5.184619
+    },
+    {
+      "Partition": "5-Fold Group CV",
+      "R\u00b2": 0.948593,
+      "MAE (\u00a3)": 790.3454,
+      "MedAE (\u00a3)": 554.3322,
+      "RMSE (\u00a3)": 1221.8731,
+      "MAPE (%)": 6.493432
+    },
+    {
+      "Partition": "Validation Set",
+      "R\u00b2": 0.932259,
+      "MAE (\u00a3)": 787.981153,
+      "MedAE (\u00a3)": 555.637207,
+      "RMSE (\u00a3)": 1437.571518,
+      "MAPE (%)": 6.427246
+    },
+    {
+      "Partition": "Test Set (Final)",
+      "R\u00b2": 0.957481,
+      "MAE (\u00a3)": 771.271734,
+      "MedAE (\u00a3)": 539.01123,
+      "RMSE (\u00a3)": 1124.266883,
+      "MAPE (%)": 6.409316
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "dataset_path": "data/used_cars_filtered.csv",
+  "dataset_fingerprint_sha256": "763a40dcc562e62b5f8c10d5415530fed14018755b46ae8868ca95ec34cbaa83",
+  "random_seed": 42,
+  "mapping_methodology": "Deterministic mapping via 24-hex spec_fingerprint from v1 StratifiedGroupKFold(n_splits=20, shuffle=True, random_state=42).",
+  "exact_duplicates_removed": 963,
+  "split_sizes": {
+    "raw_filtered_total": 62064,
+    "exact_duplicates_removed": 963,
+    "deduplicated_valid_total": 61101,
+    "train_rows": 42719,
+    "train_pct": 69.9154,
+    "train_groups": 41976,
+    "validation_rows": 9184,
+    "validation_pct": 15.0309,
+    "validation_groups": 9029,
+    "test_rows": 9198,
+    "test_pct": 15.0538,
+    "test_groups": 9028
+  },
+  "split_integrity_checks": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0,
+    "test_targets_isolated_from_selection_and_tuning": true
+  },
+  "evaluation_limitation": "Aggregate source-data quality checks were performed on the full source dataset, while learned preprocessing, model selection, and tuning used only Training CV and the Validation Set. The historical Test partition is not a completely independent external dataset."
+}

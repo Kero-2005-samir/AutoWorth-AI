@@ -1,0 +1,124 @@
+{
+  "selected_configuration": "T03 + Raw Price Target (Native NaN)",
+  "dataset": "data/used_cars_filtered.csv (exact duplicates removed -> 61,101 rows)",
+  "feature_columns": [
+    "brand",
+    "model",
+    "year",
+    "transmission",
+    "mileage",
+    "fuelType",
+    "tax",
+    "mpg",
+    "engineSize"
+  ],
+  "numerical_columns": [
+    "year",
+    "mileage",
+    "tax",
+    "mpg",
+    "engineSize"
+  ],
+  "categorical_columns": [
+    "brand",
+    "model",
+    "transmission",
+    "fuelType"
+  ],
+  "impute_median": false,
+  "outlier_treatment": "O00: Mandatory exact duplicate removal only; statistical outliers retained",
+  "encoding": "OrdinalEncoder(handle_unknown='use_encoded_value', unknown_value=NaN, dtype=float32) + enable_categorical=True",
+  "target_transform": "none (raw GBP target)",
+  "xgb_hyperparameters": {
+    "objective": "reg:absoluteerror",
+    "n_estimators": 1000,
+    "learning_rate": 0.03,
+    "max_depth": 8,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist",
+    "device": "cpu",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "train_metrics": {
+    "r2": 0.96333,
+    "mae": 631.151575,
+    "medae": 422.894531,
+    "rmse": 1034.786529,
+    "mape": 5.184619
+  },
+  "cv_metrics": {
+    "train_r2": 0.96333,
+    "cv_r2": 0.948593,
+    "cv_mae": 790.3454,
+    "cv_medae": 554.3322,
+    "cv_rmse": 1221.8731,
+    "cv_mape": 6.493432,
+    "cv_std": 8.3489
+  },
+  "fold_metrics": [
+    {
+      "fold": 1,
+      "train_r2": 0.965193,
+      "train_mae": 611.185874,
+      "val_r2": 0.946799,
+      "val_mae": 793.439782,
+      "val_medae": 549.188965,
+      "val_rmse": 1247.535814,
+      "val_mape": 6.458726,
+      "mae_gap": 182.253908
+    },
+    {
+      "fold": 2,
+      "train_r2": 0.963615,
+      "train_mae": 609.866282,
+      "val_r2": 0.951544,
+      "val_mae": 797.776611,
+      "val_medae": 569.789307,
+      "val_rmse": 1193.393732,
+      "val_mape": 6.546141,
+      "mae_gap": 187.910329
+    },
+    {
+      "fold": 3,
+      "train_r2": 0.962873,
+      "train_mae": 616.508257,
+      "val_r2": 0.955857,
+      "val_mae": 777.277831,
+      "val_medae": 543.85791,
+      "val_rmse": 1133.803673,
+      "val_mape": 6.519015,
+      "mae_gap": 160.769573
+    },
+    {
+      "fold": 4,
+      "train_r2": 0.968222,
+      "train_mae": 612.026126,
+      "val_r2": 0.933808,
+      "val_mae": 796.08981,
+      "val_medae": 555.622559,
+      "val_rmse": 1396.443372,
+      "val_mape": 6.499453,
+      "mae_gap": 184.063684
+    },
+    {
+      "fold": 5,
+      "train_r2": 0.963613,
+      "train_mae": 609.189214,
+      "val_r2": 0.954955,
+      "val_mae": 787.142813,
+      "val_medae": 553.202148,
+      "val_rmse": 1138.188791,
+      "val_mape": 6.443824,
+      "mae_gap": 177.953599
+    }
+  ],
+  "validation_metrics": {
+    "r2": 0.932259,
+    "mae": 787.981153,
+    "medae": 555.637207,
+    "rmse": 1437.571518,
+    "mape": 6.427246
+  }
+}

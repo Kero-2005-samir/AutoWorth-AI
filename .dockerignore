@@ -1,0 +1,40 @@
+# Version control & local virtual environments
+.git/
+.venv/
+venv/
+env/
+
+# Archives & scratch execution directories
+*.zip
+AutoWorth-AI-Fresh/
+AutoWorth-AI-TempRun*/
+catboost_info/
+
+# Caches, tests & IDE files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+*.tmp
+.env
+
+# Non-runtime project folders
+archive/
+notebooks/
+reports/
+tests/
+
+# Training-only datasets & heavy offline result tables not needed by app.py
+data/used_cars.csv
+data/used_cars_filtered.csv
+data/split_assignments.csv
+results/cross_validation_results.csv
+results/validation_predictions.csv
+results/selected_validation_predictions.csv
+results/learning_curve_results.csv
+results/validation_curve_results.csv
+results/n_estimators_curve_results.csv
+results/preprocessing_experiments.csv

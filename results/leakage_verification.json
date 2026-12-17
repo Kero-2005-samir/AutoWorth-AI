@@ -1,0 +1,22 @@
+{
+  "filtered_dataset_sha256": "763a40dcc562e62b5f8c10d5415530fed14018755b46ae8868ca95ec34cbaa83",
+  "row_counts": {
+    "raw_filtered": 62064,
+    "exact_duplicates_removed": 963,
+    "train": 42719,
+    "validation": 9184,
+    "test": 9198
+  },
+  "post_clean_spec_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "aggregate_source_quality_checks_performed": true,
+  "learned_preprocessing_fitted_on_train_only": true,
+  "test_targets_used_for_preprocessing_fit": false,
+  "test_targets_used_for_model_selection": false,
+  "test_targets_used_for_tuning": false,
+  "all_test_records_retained_in_evaluation": true,
+  "independent_external_test_set": false
+}

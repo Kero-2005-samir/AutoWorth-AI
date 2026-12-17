@@ -1,0 +1,19 @@
+{
+  "dataset": "data/used_cars_filtered.csv",
+  "selected_model": "XGBoost",
+  "best_model_metrics": {
+    "train_r2": 0.9759,
+    "cv_r2_mean": 0.9444,
+    "cv_mae_gbp": 805.68,
+    "validation_r2": 0.9319,
+    "validation_mae_gbp": 798.87,
+    "validation_medae_gbp": 569.97,
+    "validation_rmse_gbp": 1441.61,
+    "validation_mape_pct": 6.55
+  },
+  "decision": "GO",
+  "compute_backend": {
+    "default_backend": "cpu",
+    "gpu_enabled": false
+  }
+}

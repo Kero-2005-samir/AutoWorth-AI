@@ -1,0 +1,36 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Jupyter & notebook runtime
+.ipynb_checkpoints/
+
+# Environment & credentials
+.env
+*.key
+*.pem
+*credentials*
+.streamlit/secrets.toml
+
+# Temporary & workspace build files
+*.tmp
+*.log
+catboost_info/
+AutoWorth-AI-Fresh/
+AutoWorth-AI-TempRun*/
+
+# Archives & backups
+*.zip
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+Issue,Before Cleaning,Action Taken,After Cleaning
+Exact duplicate listings (all 10 cols),963,Removed exact duplicates before split,0
+Invalid manufacturing years (<1990 or >2020),0,Checked range dynamically,0
+Non-positive mileage (mileage <= 0),0,Checked range dynamically,0
+Negative road tax (tax < 0),0,Checked range dynamically,0
+Legitimate zero road tax (tax == 0),5206,Preserved valid zero tax values,5206
+Non-positive prices (price <= 0),0,Checked range dynamically,0
+Non-positive MPG (mpg <= 0),0,Checked range dynamically,0
+Extreme MPG ((mpg < 15) | (mpg > 150)),150,Retained statistical tail for NB03 CV study,150
+Negative engineSize (< 0),0,Checked range dynamically,0
+Electric engineSize == 0.0,0,Preserved valid zero EV displacement,0
+Non-electric engineSize == 0.0,155,Converted invalid 0.0 to NaN,0
+Missing engineSize (NaN),0,Created NaNs left for XGBoost native handling,155
+Leading/trailing whitespace,0,Stripped categorical strings,0
